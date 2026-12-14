@@ -11,7 +11,7 @@ Studio ADRs: decisions every BrainZap game starts from. Each file below is one d
 - A new game follows them by default and cites them (`studio S-0003`) instead of re-deciding.
 - A game that needs something different writes its own ADR saying which studio ADR it departs from and why ([references/writing-adrs.md](references/writing-adrs.md)). A game's own ADRs and `CLAUDE.md` win inside that game.
 - A game decision that turns out to fit every game is a studio candidate: tell Leo, and it's added here.
-- All are `Accepted` (Leo, 2026-10-20). A change is a new studio ADR that supersedes the old one.
+- All are `Accepted` (Leo, 2026-10-20) except S-0011, which is Proposed. A change is a new studio ADR that supersedes the old one.
 
 | ADR | Decision | Read when |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Studio ADRs: decisions every BrainZap game starts from. Each file below is one d
 | [S-0008](adr/S-0008-shipped-content-never-changes.md) | Shipped levels are append-only; dailies pick from dated epochs | Level packs, dailies, content updates |
 | [S-0009](adr/S-0009-ad-pacing-and-calm-option.md) | Interstitials at most every 2–3 min of active play; reduced motion; "calm" (10 min, streak shield, no timers) is a per-game option | Monetisation, motion, retention features |
 | [S-0010](adr/S-0010-share-cards-and-challenge-links.md) | Share cards that work alone; challenge links to the exact puzzle | Sharing, growth |
+| [S-0011](adr/S-0011-replay-mode-for-social-videos.md) | Proposed: replay mode, `/replay-catalog.json` and a `look` version on staging, for unattended social videos | Replay mode, levels, any visible change |
 
 **References:**
 - [references/writing-adrs.md](references/writing-adrs.md) – writing a game ADR: when one is needed, studio or game, numbering, template, superseding.
