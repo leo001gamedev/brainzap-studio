@@ -26,12 +26,12 @@ Each task gets a new session, which does what `/clear` does between tasks. The n
 
 The runner sends each new session here. Nobody is watching it, so never wait for an answer.
 
-1. Read the spec issue, `NOTES.md`, the ADRs for the area and the last few commits.
+1. Read the spec issue, the project's assumptions log (its NOTES file), the ADRs for the area and the last few commits.
 2. Build only the named task. Use the `tdd` skill where the spec names a place to test.
 3. Run the project's checks and fix what fails.
 4. Get the review. If the project has a command that sends work to the other agent, use it. Otherwise use the `code-review` skill. Fix the findings and review again.
 5. Follow `finish-task` from its step 3, without a second review. Tick the task in the spec issue only after its commit is pushed.
-6. Write down anything a later task needs: assumptions in `NOTES.md`, decisions in an ADR. Anything left only in the chat is lost.
+6. Write down anything a later task needs: assumptions in the project's assumptions log, decisions in an ADR. Anything left only in the chat is lost.
 
 ## Stop and ask Leo
 
@@ -43,4 +43,4 @@ Stop only when the task would:
 4. go past three failed reviews of the same page or file;
 5. need the real world, such as a test with a child, a print check or a store upload.
 
-To stop, leave the task unticked, comment on the spec issue with the question and your recommended answer, and end the session. For anything else, take the simplest option, log it in `NOTES.md` and continue. Never merge or deploy.
+To stop, leave the task unticked, comment on the spec issue with the question and your recommended answer, and end the session. For anything else, take the simplest option, add it to the assumptions log and continue. Never merge or deploy.
