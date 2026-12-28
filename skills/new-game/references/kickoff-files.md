@@ -99,12 +99,12 @@ The single source of truth for this game's design. Reading order for a new sessi
 **Open questions**
 ```
 
-## CLAUDE.md
+## AGENTS.md
 
-The `## Studio rules` section is what makes the studio rules apply in cloud sessions. This is its one source: an existing repo copies it from here.
+Every agent reads this file. The `## Studio rules` section is what makes the studio rules apply in cloud sessions. This is its one source: an existing repo copies it from here.
 
 ```markdown
-# <Game> – instructions for Claude Code
+# <Game> – instructions for coding agents
 
 <One line: what it is and where it ships.>
 
@@ -114,7 +114,7 @@ The `## Studio rules` section is what makes the studio rules apply in cloud sess
 3. `NOTES.md` for open assumptions and deferred items.
 
 ## Studio rules
-Before any git, GitHub, planning, ADR or code task, load the `brainzap-rules` skill (git flow, milestones, Bug burndown, ADRs, pure core, compatibility), and follow the `brainzap-architecture-standards` skill. Use `brainzap-playbook` for the studio's proven decisions (saves, builds, Playgama, analytics, mobile canvas, content, sharing) and for writing ADRs. All three come from the private `brainzap-studio` repo through the owner's claude.ai account, so cloud sessions have them too. Where they conflict with this file or the GDD, this project's own rules win.
+Before any git, GitHub, planning, ADR or code task, load the `brainzap-rules` skill (git flow, milestones, Bug burndown, ADRs, pure core, compatibility), and follow the `brainzap-architecture-standards` skill. Use `brainzap-playbook` for the studio's proven decisions (saves, builds, Playgama, analytics, mobile canvas, content, sharing) and for writing ADRs. If your tool doesn't have these skills, read them in `skills/` at https://github.com/leo001gamedev/brainzap-studio. Where they conflict with this file or the GDD, this project's own rules win.
 
 ## Commands
 <The project's check commands, added when the setup milestone creates them.>
@@ -128,6 +128,14 @@ Before any git, GitHub, planning, ADR or code task, load the `brainzap-rules` sk
 - `design/concepts/` – mocks and references
 - `design/handoffs/` – design export bundles; commit each one before implementing it
 - `assets/` – shipped game assets
+```
+
+## CLAUDE.md
+
+Only the import, plus anything that applies to Claude alone.
+
+```markdown
+@AGENTS.md
 ```
 
 ## NOTES.md

@@ -1,6 +1,6 @@
 # Write an ADR
 
-For any BrainZap game repo. The project's `CLAUDE.md` wins where it differs.
+For any BrainZap game repo. The project's agent instructions win where they differ.
 
 ## 1. Is an ADR needed?
 

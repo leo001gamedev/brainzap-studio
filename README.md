@@ -1,16 +1,25 @@
 # BrainZap Studio
 
-Shared knowledge for every BrainZap game: the studio rules and the skills Claude Code uses in all projects. This repo is private and is the only place they are edited. Game repos never contain a copy.
+Shared knowledge for every BrainZap game: the studio rules and the skills that Claude Code, Codex and Antigravity use in all projects. This repo is public and is the only place they are edited. Game repos never contain a copy.
 
-## How it reaches Claude
+## How it reaches each agent
 
-| Where Claude runs | How it gets the skills | How it gets the rules always-on |
+| Where the agent runs | Skills | Always-on rules |
 | --- | --- | --- |
-| Any terminal or VM signed in to the owner's claude.ai account | claude.ai account skills, synced into `~/.claude/skills/synced/` | The game repo's `CLAUDE.md` tells Claude to load `brainzap-rules` |
-| Cloud sessions (claude.ai/code, mobile, `--cloud`) | claude.ai account skills, loaded at session start | Same pointer in the game repo's `CLAUDE.md` |
-| This PC, after `link.ps1` | Same as above | Also imported into `~/.claude/CLAUDE.md`, so they load even outside game repos |
+| Claude Code on a PC | The plugin (see Plugin marketplace) | `link.ps1` imports `CLAUDE.md` into `~/.claude/CLAUDE.md` |
+| Codex on a PC | `link.ps1` links each skill into `~/.agents/skills` | `link.ps1` adds a line to `~/.codex/AGENTS.md` |
+| Antigravity on a PC | `link.ps1` adds this repo's `skills/` to `~/.gemini/config/skills.json`, because Antigravity ignores linked folders | `link.ps1` adds a line to `~/.gemini/AGENTS.md` |
+| Claude cloud sessions (claude.ai/code, mobile, `--cloud`) | claude.ai account skills, loaded at session start | The game repo's instructions name `brainzap-rules` |
+| Any other agent | Reads `skills/` in this public repo | Same |
 
-Cloud sessions can't clone this private repo (GitHub access is limited to the session's own repositories, and setup scripts don't get environment variables), and they don't load plugins. That's why the skills are published to the account rather than fetched.
+Claude cloud sessions don't load plugins, which is why the skills are also published to the claude.ai account.
+
+## Setting up a Windows PC
+
+1. Clone this repo and run `powershell -ExecutionPolicy Bypass -File link.ps1`. It is safe to run again, and only needs it when a skill is added, renamed or removed.
+2. For Claude Code, install the plugin once (see Plugin marketplace).
+
+The links point at this clone, so Codex and Antigravity use whatever branch it has checked out. Keep it on `master` when you aren't changing the studio.
 
 ## Layout
 
@@ -18,7 +27,7 @@ Cloud sessions can't clone this private repo (GitHub access is limited to the se
 - `skills/run-milestone/` – takes an approved plan to an open pull request. `scripts/run-milestone.mjs` starts a fresh Claude or Codex session per task. Test it with `node --test scripts/run-milestone.test.mjs`.
 - `.github/workflows/skills.yml`, `scripts/` – checks skills and publishes changed ones (see below).
 - `package.ps1` – zips every skill into `dist/` (git-ignored) for upload, offline.
-- `link.ps1` – adds the `CLAUDE.md` import to `~/.claude/CLAUDE.md` on a Windows machine. Optional.
+- `link.ps1` – sets up Claude Code, Codex and Antigravity on a Windows PC. Test it on Windows with `node --test scripts/link.test.mjs`.
 - `.claude/plans/` – plans for changes to this repo.
 
 ## Publishing a change
@@ -56,6 +65,6 @@ The template holds the toolchain, the workflows and a blank first scene, and is 
 
 ## Each game repo
 
-Its `CLAUDE.md` carries a `## Studio rules` section, which is what makes the rules apply in cloud sessions. The `new-game` skill writes it for a new game. For an existing repo, copy it from `skills/new-game/references/kickoff-files.md` and paste it near the top, after the one-line description of the game.
+Its `AGENTS.md` carries a `## Studio rules` section, and its `CLAUDE.md` imports that file. The section is what makes the rules apply in cloud sessions. The `new-game` skill writes it for a new game. For an existing repo, copy it from `skills/new-game/references/kickoff-files.md` and paste it near the top, after the one-line description of the game.
 
 Then add a short `## Project specifics` section for what the skills leave to each game: where milestone tasks live, the Bug burndown milestone's number, which spec issue to model new ones on, and the project's check commands. Don't copy studio rules into the repo; change them here instead.

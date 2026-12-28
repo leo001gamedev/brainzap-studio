@@ -24,8 +24,8 @@ jobs:
       - name: Check skills against the upload rules
         run: node scripts/check-skills.mjs
 
-      - name: Test the milestone runner
-        run: node --test scripts/run-milestone.test.mjs
+      - name: Test the scripts
+        run: node --test scripts/*.test.mjs
 
       - name: Find changed and removed skills
         id: changed

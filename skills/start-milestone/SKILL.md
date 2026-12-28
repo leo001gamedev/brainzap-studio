@@ -5,13 +5,13 @@ description: Turn an agreed plan, design or feature idea into a new BrainZap mil
 
 # Start a milestone
 
-One milestone = one GitHub milestone + one spec issue + one GDD section + one branch. Never one issue per task. Load `brainzap-rules` first; the project's `CLAUDE.md` wins where it differs.
+One milestone = one GitHub milestone + one spec issue + one GDD section + one branch. Never one issue per task. Load `brainzap-rules` first; the project's agent instructions (`AGENTS.md` or `CLAUDE.md`) win where they differ.
 
 ## 1. Gather
 
 - The plan: from the conversation, a design handoff, `.claude/plans/`, or a grilling session. If the goal, the scope or "done when" is unclear, ask the owner before writing anything; this is the one step where asking beats assuming.
 - The next free number: `gh api "repos/{owner}/{repo}/milestones?state=all" --jq '.[].title'` and the GDD's milestone headings. Take the highest `Mn` + 1. Numbers are never reused, even for a cancelled milestone.
-- The model: the project's `CLAUDE.md` may name one; otherwise read the newest spec issues so tone and depth match:
+- The model: the project's agent instructions may name one; otherwise read the newest spec issues so tone and depth match:
   `gh issue list --state all -L 100 --json number,title,milestone --jq '[.[] | select((.milestone.title // "") | test("^M[0-9]+ - ")) | select(.title | test("^M[0-9]+: "))] | .[:3][] | "#\(.number) \(.title)"'`
 - The GDD sections the milestone touches, Accepted ADRs it must not contradict, and the studio ADRs in `brainzap-playbook` for its areas (saves, platforms, analytics, layout, content, ads, sharing), so the spec builds on them instead of re-deciding.
 
