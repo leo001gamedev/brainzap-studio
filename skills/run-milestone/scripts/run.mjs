@@ -4,9 +4,10 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
+// npm installs CLIs as .cmd files on Windows, which only start through a shell. Keep these commands fixed text; the prompt goes in through stdin.
 const AGENTS = {
-    claude: ['-p', '--permission-mode', 'auto', '--permission-prompts', 'none'],
-    codex: ['exec', '--approve-for-me', '-'],
+    claude: (options) => spawnSync('claude -p --permission-mode auto --permission-prompts none', { ...options, shell: true }),
+    codex: (options) => spawnSync('codex exec --approve-for-me -', { ...options, shell: true }),
 };
 const SKILL = join(import.meta.dirname, '..', 'SKILL.md');
 
@@ -15,16 +16,12 @@ function stop(reason) {
     process.exit(1);
 }
 
-// npm installs CLIs as .cmd files on Windows, which only start through a shell. Every argument here is a fixed word or a number.
-const shell = process.platform === 'win32';
-
-function read(command, args, useShell = false) {
-    const run = spawnSync(command, args, { encoding: 'utf8', shell: useShell });
-    if (run.status !== 0) stop(`${command} ${args.join(' ')} failed: ${(run.stderr || run.error?.message || '').trim()}`);
+function output(name, run) {
+    if (run.status !== 0) stop(`${name} failed: ${(run.stderr || run.error?.message || '').trim()}`);
     return run.stdout.trim();
 }
-const git = (...args) => read('git', args);
-const gh = (...args) => read('gh', args, shell);
+const git = (...args) => output(`git ${args[0]}`, spawnSync('git', args, { encoding: 'utf8' }));
+const gh = (...args) => output(`gh ${args[0]}`, spawnSync('gh', args, { encoding: 'utf8' }));
 
 function readTasks(issue) {
     const body = gh('issue', 'view', issue, '--json', 'body', '-q', '.body');
@@ -60,12 +57,9 @@ for (;;) {
     const before = git('rev-parse', 'HEAD');
     const last = open.length === 1 ? ' It is the last task, so finish by opening the pull request.' : '';
     console.log(`\n=== ${task.id} with ${agent}`);
+    const input = `Do task ${task.id} of issue #${issue} in this repo, and no other task.${last} First read ${SKILL} and follow its "One task" and "Stop and ask Leo" sections. The other studio skills are in the folders beside it.`;
     // shortcut: no time limit, so a hung agent waits for Leo; add one if that ever happens.
-    const run = spawnSync(agent, AGENTS[agent], {
-        input: `Do task ${task.id} of issue #${issue} in this repo, and no other task.${last} First read ${SKILL} and follow its "One task" and "Stop and ask Leo" sections. The other studio skills are in the folders beside it.`,
-        stdio: ['pipe', 'inherit', 'inherit'],
-        shell,
-    });
+    const run = AGENTS[agent]({ input, stdio: ['pipe', 'inherit', 'inherit'] });
 
     // Check the result instead of trusting the agent's own report.
     if (run.status !== 0) stop(`${agent} failed on ${task.id} (${run.error?.message ?? `exit ${run.status}`})`);

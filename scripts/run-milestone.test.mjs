@@ -1,21 +1,20 @@
 // Runs the real script and real Git against stand-ins for gh, claude and codex.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
-import { test } from 'node:test';
+import { after, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 
 const RUNNER = join(import.meta.dirname, '..', 'skills', 'run-milestone', 'scripts', 'run.mjs');
 
 const STUB = `
 import { execSync } from 'node:child_process';
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
-const [name, ...args] = process.argv.slice(2);
+const name = process.argv[2];
 const dir = process.env.STUB_DIR, issue = dir + '/issue.md';
-if (name === 'gh') {
-    console.log(args[0] === 'pr' ? 'https://example.com/pr/1' : readFileSync(issue, 'utf8'));
-} else {
+{
     const prompt = readFileSync(0, 'utf8'), id = prompt.match(/M\\d+\\.\\d+/)[0], mode = process.env.MODE;
     appendFileSync(dir + '/calls.txt', name + ' ' + id + (prompt.includes('last task') ? ' last' : '') + '\\n');
     if (mode === 'crash') process.exit(3);
@@ -28,19 +27,31 @@ if (name === 'gh') {
     if (mode !== 'question') writeFileSync(issue, readFileSync(issue, 'utf8').replace('[ ] ' + id, '[x] ' + id));
 }`;
 
+// The runner starts gh without a shell, so on Windows its stand-in must be an .exe: a copy of Node that loads this file first.
+const GH_STUB = `
+import { readFileSync } from 'node:fs';
+import { basename } from 'node:path';
+if (/^gh(\\.exe)?$/i.test(basename(process.execPath))) {
+    console.log(process.argv.join(' ').includes('--json url') ? 'https://example.com/pr/1' : readFileSync(process.env.STUB_DIR + '/issue.md', 'utf8'));
+    process.exit(0);
+}`;
+const bin = mkdtempSync(join(tmpdir(), 'run-milestone-bin-'));
+copyFileSync(process.execPath, join(bin, process.platform === 'win32' ? 'gh.exe' : 'gh'));
+writeFileSync(join(bin, 'gh-stub.mjs'), GH_STUB);
+writeFileSync(join(bin, 'stub.mjs'), STUB);
+for (const name of ['claude', 'codex']) {
+    writeFileSync(join(bin, `${name}.cmd`), `@node "%~dp0stub.mjs" ${name} %*\r\n`);
+    writeFileSync(join(bin, name), `#!/bin/sh\nexec node "$(dirname "$0")/stub.mjs" ${name} "$@"\n`);
+    chmodSync(join(bin, name), 0o755);
+}
+after(() => rmSync(bin, { recursive: true, force: true }));
+
 function run(issue, { args = [], mode = '', branch = '6-m3-x', dirty = false } = {}) {
     const dir = mkdtempSync(join(tmpdir(), 'run-milestone-'));
-    const repo = join(dir, 'repo'), bin = join(dir, 'bin');
+    const repo = join(dir, 'repo');
     mkdirSync(repo);
-    mkdirSync(bin);
     writeFileSync(join(dir, 'issue.md'), issue);
     writeFileSync(join(dir, 'calls.txt'), '');
-    writeFileSync(join(bin, 'stub.mjs'), STUB);
-    for (const name of ['gh', 'claude', 'codex']) {
-        writeFileSync(join(bin, `${name}.cmd`), `@node "%~dp0stub.mjs" ${name} %*\r\n`);
-        writeFileSync(join(bin, name), `#!/bin/sh\nexec node "$(dirname "$0")/stub.mjs" ${name} "$@"\n`);
-        chmodSync(join(bin, name), 0o755);
-    }
     const git = (...a) => assert.equal(spawnSync('git', a, { cwd: repo }).status, 0, a.join(' '));
     git('init', '-q', '-b', branch);
     git('config', 'user.name', 'Test');
@@ -55,7 +66,7 @@ function run(issue, { args = [], mode = '', branch = '6-m3-x', dirty = false } =
     const result = spawnSync(process.execPath, [RUNNER, '6', ...args], {
         cwd: repo,
         encoding: 'utf8',
-        env: { ...env, PATH: bin + delimiter + process.env.PATH, STUB_DIR: dir, MODE: mode },
+        env: { ...env, PATH: bin + delimiter + process.env.PATH, STUB_DIR: dir, MODE: mode, NODE_OPTIONS: `--import ${pathToFileURL(join(bin, 'gh-stub.mjs'))}` },
     });
     return { ...result, calls: readFileSync(join(dir, 'calls.txt'), 'utf8').split('\n').filter(Boolean) };
 }
