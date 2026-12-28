@@ -11,11 +11,12 @@ A project's own `CLAUDE.md` or docs win where they conflict; Leo in chat wins ov
 Follow the `leo-architecture-standards` skill (SOLID checks before refactors, surgical changes, incremental migrations, workflow conventions, transferable lessons).
 
 ## How work flows
-Leo drives new work with Matt Pocock's commands; the studio skills shape what they produce. Claude can't start those commands itself, so when Leo brings a feature, bug or idea, name the next one for Leo to run.
+Leo starts and approves the plan, and merges the pull request. Agents do everything between, following `run-milestone`: once Leo approves the grilling result, write the spec and run every task without waiting for another command. Stop only for the reasons listed in `run-milestone`. An agent can't start Matt Pocock's `/grill-with-docs`, `/to-spec` or `/implement` itself. When Leo brings a new feature or idea, name the grilling command for Leo to run. The steps below also work when Leo runs them by hand.
 1. `/grill-with-docs` (or `/grill-me`): settle the decisions. ADRs it writes follow `brainzap-playbook`'s references/writing-adrs.md.
 2. `/to-spec`, `/to-tickets`: the result is one milestone, created as `start-milestone` describes. The tickets become the spec issue's `Mn.x` checklist, not separate issues.
 3. `/implement`: one `Mn.x` task at a time, on the milestone branch. Its `/code-review` is the task's review. When it reaches its commit, follow `finish-task` from its step 3 (findings to Bug burndown, GDD and issue ticks, ADRs, dev-costs, `Mn:` message, push), so the task stays one commit.
 - Too big or unclear for one milestone: `/wayfinder` first; each settled part becomes a milestone. A bug: its Bug burndown issue, then `/implement` on it (`/diagnosing-bugs` first if the cause is unknown).
+- Each task runs in a fresh session, so anything a later task needs goes in the spec issue, `NOTES.md` or an ADR, never only in chat.
 - Matt's skills come from his plugin on Leo's PC and from Leo's claude.ai account in cloud sessions. If one is missing, use `start-milestone` and `finish-task` directly.
 
 ## Git and GitHub

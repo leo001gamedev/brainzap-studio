@@ -15,6 +15,7 @@ Cloud sessions can't clone this private repo (GitHub access is limited to the se
 ## Layout
 
 - `skills/<name>/SKILL.md` – one folder per skill. `brainzap-rules` holds the studio rules; `CLAUDE.md` imports it, so there is one source.
+- `skills/run-milestone/` – takes an approved plan to an open pull request. Its script starts a fresh Claude or Codex session per task. Test it with `node --test scripts/run-milestone.test.mjs`.
 - `.github/workflows/skills.yml`, `scripts/` – checks skills and publishes changed ones (see below).
 - `package.ps1` – zips every skill into `dist/` (git-ignored) for upload, offline.
 - `link.ps1` – adds the `CLAUDE.md` import to `~/.claude/CLAUDE.md` on a Windows machine. Optional.

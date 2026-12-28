@@ -24,6 +24,9 @@ jobs:
       - name: Check skills against the upload rules
         run: node scripts/check-skills.mjs
 
+      - name: Test the milestone runner
+        run: node --test scripts/run-milestone.test.mjs
+
       - name: Find changed and removed skills
         id: changed
         if: github.event_name != 'pull_request'
