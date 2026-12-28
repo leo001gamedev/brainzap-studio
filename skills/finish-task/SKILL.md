@@ -5,7 +5,7 @@ description: Close out one BrainZap milestone task (Mn.x) or Bug burndown fix - 
 
 # Finish a task
 
-Runs after the code for one task is written. Load `brainzap-rules` first; the project's `CLAUDE.md` wins where it differs (its commands, its dev-costs rule, its branch names). Invoking this skill counts as the owner asking for the commit and push.
+Runs after the code for one task is written. Load `brainzap-rules` first; the project's agent instructions (`AGENTS.md` or `CLAUDE.md`) win where they differ (commands, dev-costs rule, branch names). Invoking this skill counts as the owner asking for the commit and push.
 
 ## 1. Find the task and the branch
 
@@ -14,11 +14,11 @@ Runs after the code for one task is written. Load `brainzap-rules` first; the pr
 
 ## 2. Verify
 
-Run the project's checks from its `CLAUDE.md` (typically test, lint, format check, typecheck, and the build). Fix what fails. For a visible change, check it running (the `run` skill, or a Playwright screenshot), in both themes if the game has two. Don't claim done on a red check; if one can't pass yet, say so plainly.
+Run the project's checks from its agent instructions (typically test, lint, format check, typecheck, and the build). Fix what fails. For a visible change, check it running (the `run` skill, or a Playwright screenshot), in both themes if the game has two. Don't claim done on a red check; if one can't pass yet, say so plainly.
 
 ## 3. Review the diff
 
-If `/implement` already ran `/code-review` on this task, use its findings; don't review twice. Otherwise review the task's diff on its own, as if it were a PR: `/code-review` against the branch's previous commit, with the spec issue as the spec. Fix what belongs to this task. Anything real but outside it becomes a Bug burndown issue, following [references/filing-findings.md](references/filing-findings.md), not a note in chat.
+If `/implement` already ran the `code-review` skill on this task, use its findings; don't review twice. Otherwise review the task's diff on its own, as if it were a PR: the `code-review` skill against the branch's previous commit, with the spec issue as the spec. Fix what belongs to this task. Anything real but outside it becomes a Bug burndown issue, following [references/filing-findings.md](references/filing-findings.md), not a note in chat.
 
 ## 4. Update the docs
 
@@ -29,7 +29,7 @@ If `/implement` already ran `/code-review` on this task, use its findings; don't
 
 ## 5. Log the cost (if the project does)
 
-If the project has `docs/dev-costs.md`, follow the procedure at the top of that file. In short: read `.claude/session-cost.json`; check `capturedAt` is from this turn and `session_id` is this session; log the delta since the previous row with the same `session_id` (or the full total for a new session) as a new row at the top of the table; never guess a split across tasks, say so under Scope. If the file is missing or stale, ask the owner to run `/cost`.
+Only Claude Code writes the cost file, so any other agent skips this step. If the project has `docs/dev-costs.md`, follow the procedure at the top of that file. In short: read `.claude/session-cost.json`; check `capturedAt` is from this turn and `session_id` is this session; log the delta since the previous row with the same `session_id` (or the full total for a new session) as a new row at the top of the table; never guess a split across tasks, say so under Scope. If the file is missing or stale, ask the owner to run `/cost`.
 
 ## 6. Commit and push
 

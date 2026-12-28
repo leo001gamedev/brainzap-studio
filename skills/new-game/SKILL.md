@@ -1,6 +1,6 @@
 ---
 name: new-game
-description: Start a new BrainZap game from an idea - two or three concepts to pick from, a one-page brief filled in conversation and written on the owner's yes, then the kickoff package a game repo starts from (GDD, CLAUDE.md, NOTES.md, ADR template and first ADRs). Use when the owner brings a new game idea, wants game ideas, asks to start, set up or kick off a game, or wants a brief or a GDD for a game that has no GDD yet.
+description: Start a new BrainZap game from an idea - two or three concepts to pick from, a one-page brief filled in conversation and written on the owner's yes, then the kickoff package a game repo starts from (GDD, AGENTS.md, CLAUDE.md, NOTES.md, ADR template and first ADRs). Use when the owner brings a new game idea, wants game ideas, asks to start, set up or kick off a game, or wants a brief or a GDD for a game that has no GDD yet.
 ---
 
 # New game
@@ -51,7 +51,7 @@ When no shipped game plays the way the brief's core loop does, name `/prototype`
 Beside the brief, write these files and leave them uncommitted:
 
 - `docs/GDD.md` from [references/kickoff-files.md](references/kickoff-files.md). Fill each section from the brief. The GDD holds only what this game decides; what is the same for every game stays in the studio skills. What the brief leaves undecided becomes a line under Open questions in section 12.
-- `CLAUDE.md` and `NOTES.md` from the same file, and `docs/adr/0000-template.md` from `brainzap-playbook`'s references/writing-adrs.md. Every *(guessed)* and *(provisional)* line of the brief becomes a dated Assumption in `NOTES.md`; each Out of scope item the owner wants back later becomes a Deferred line.
+- `AGENTS.md`, `CLAUDE.md` and `NOTES.md` from the same file, and `docs/adr/0000-template.md` from `brainzap-playbook`'s references/writing-adrs.md. Every *(guessed)* and *(provisional)* line of the brief becomes a dated Assumption in `NOTES.md`; each Out of scope item the owner wants back later becomes a Deferred line.
 - One Proposed ADR for each decision the brief makes that is this game's own, per writing-adrs.md. A decision a studio ADR covers gets no game ADR and no GDD section; a departure from one is a game ADR that names it (`studio S-0003`).
 
 Done when every GDD section is filled or has its open questions listed, and every game ADR in section 0's table exists as a file.

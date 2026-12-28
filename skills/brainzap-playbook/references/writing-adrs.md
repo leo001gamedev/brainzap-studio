@@ -1,6 +1,6 @@
 # Write an ADR
 
-For any BrainZap game repo. The project's `CLAUDE.md` wins where it differs.
+For any BrainZap game repo. The project's agent instructions win where they differ.
 
 ## 1. Is an ADR needed?
 
@@ -45,7 +45,7 @@ What we will do, in one or two sentences, then the specifics as bullets: names, 
 What gets easier, what gets harder, what to revisit later. Data changes: how old saves or files migrate.
 ```
 
-- Status is always `Proposed` when Claude writes it; the owner marks it Accepted.
+- Status is always `Proposed` when an agent writes it; the owner marks it Accepted.
 
 ## 4. Superseding
 
