@@ -10,8 +10,8 @@ Studio ADRs: decisions every BrainZap game starts from. Each file below is one d
 **How they apply:**
 - A new game follows them by default and cites them (`studio S-0003`) instead of re-deciding.
 - A game that needs something different writes its own ADR saying which studio ADR it departs from and why ([references/writing-adrs.md](references/writing-adrs.md)). A game's own ADRs and `CLAUDE.md` win inside that game.
-- A game decision that turns out to fit every game is a studio candidate: tell Leo, and it's added here.
-- All are `Accepted` (Leo, 2026-10-20) except S-0011, which is Proposed. A change is a new studio ADR that supersedes the old one.
+- A game decision that turns out to fit every game is a studio candidate: tell the owner, and it's added here.
+- All are `Accepted` (owner, 2026-10-20) except S-0011, which is Proposed. A change is a new studio ADR that supersedes the old one.
 
 | ADR | Decision | Read when |
 | --- | --- | --- |

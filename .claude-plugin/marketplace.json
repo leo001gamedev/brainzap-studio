@@ -1,7 +1,7 @@
 {
   "name": "brainzap",
   "owner": {
-    "name": "Leo",
+    "name": "BrainZap Games",
     "url": "https://github.com/leo001gamedev"
   },
   "description": "BrainZap Studio's shared rules, workflows and studio ADRs for every BrainZap game repo. Private.",

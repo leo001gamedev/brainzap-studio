@@ -9,7 +9,7 @@ The GDD holds only what this game decides. What is the same for every game (stac
 ```markdown
 # <Game> – Game Design Document
 
-<YYYY-MM-DD> · Leo
+<YYYY-MM-DD> · Owner
 
 ## 0. How to use this document
 
@@ -114,7 +114,7 @@ The `## Studio rules` section is what makes the studio rules apply in cloud sess
 3. `NOTES.md` for open assumptions and deferred items.
 
 ## Studio rules
-Before any git, GitHub, planning, ADR or code task, load the `brainzap-rules` skill (git flow, milestones, Bug burndown, ADRs, pure core, compatibility), and follow the `leo-architecture-standards` skill. Use `brainzap-playbook` for the studio's proven decisions (saves, builds, Playgama, analytics, mobile canvas, content, sharing) and for writing ADRs. All three come from the private `brainzap-studio` repo through Leo's claude.ai account, so cloud sessions have them too. Where they conflict with this file or the GDD, this project's own rules win.
+Before any git, GitHub, planning, ADR or code task, load the `brainzap-rules` skill (git flow, milestones, Bug burndown, ADRs, pure core, compatibility), and follow the `brainzap-architecture-standards` skill. Use `brainzap-playbook` for the studio's proven decisions (saves, builds, Playgama, analytics, mobile canvas, content, sharing) and for writing ADRs. All three come from the private `brainzap-studio` repo through the owner's claude.ai account, so cloud sessions have them too. Where they conflict with this file or the GDD, this project's own rules win.
 
 ## Commands
 <The project's check commands, added when the setup milestone creates them.>

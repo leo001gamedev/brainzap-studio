@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Zip the changed skills, attach them to a GitHub Release, and open an issue asking Leo to upload them on claude.ai.
+# Zip the changed skills, attach them to a GitHub Release, and open an issue asking the owner to upload them on claude.ai.
 # claude.ai has no API for personal account skills (anthropics/claude-code#93163), so the upload itself stays manual.
 # Zips are named <skill>-<short sha>.zip so the uploader can tell which commit a zip came from; the folder inside stays <skill>.
 # Env: CHANGED and REMOVED (space-separated skill names), plus GH_TOKEN and the usual GITHUB_* variables.
@@ -36,7 +36,7 @@ fi
 title_names="$(echo $changed $removed | sed 's/ /, /g')"
 gh issue create \
     --title "Upload changed skills: $title_names" \
-    --body "Commit [$short]($repo_url/commit/$GITHUB_SHA) changed skills that Claude loads from Leo's claude.ai account. claude.ai has no upload API for personal accounts, so this step is manual.
+    --body "Commit [$short]($repo_url/commit/$GITHUB_SHA) changed skills that Claude loads from the owner's claude.ai account. claude.ai has no upload API for personal accounts, so this step is manual.
 
 $steps
 Running sessions pick up an upload within about 10 minutes. Close this issue once every box is ticked; an open issue means claude.ai is behind this repo."

@@ -17,7 +17,7 @@ No for a bug fix that restores documented behaviour, a refactor with no visible 
 First check the studio ADRs in this playbook (`SKILL.md` lists them): if one already covers the decision, the game follows it and cites it (`studio S-0003`) with no ADR of its own.
 
 - **Game ADR** (`docs/adr/` in the game repo): the decision is about this game, or it departs from a studio ADR. A departure names the studio ADR and says why this game differs.
-- **Studio-wide** (it would apply to every BrainZap game: platform wrapper, saves, analytics schema, release zips, browser rules): still write the game ADR, since this game is where it lands, and tell Leo it's a candidate for this playbook.
+- **Studio-wide** (it would apply to every BrainZap game: platform wrapper, saves, analytics schema, release zips, browser rules): still write the game ADR, since this game is where it lands, and tell the owner it's a candidate for this playbook.
 
 ## 3. Write it
 
@@ -45,7 +45,7 @@ What we will do, in one or two sentences, then the specifics as bullets: names, 
 What gets easier, what gets harder, what to revisit later. Data changes: how old saves or files migrate.
 ```
 
-- Status is always `Proposed` when Claude writes it; Leo marks it Accepted.
+- Status is always `Proposed` when Claude writes it; the owner marks it Accepted.
 
 ## 4. Superseding
 
