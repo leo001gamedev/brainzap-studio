@@ -1,15 +1,15 @@
 # Game brief: <working title>
 
 One screen, not counting *In your words*. A field that needs a second paragraph belongs in the GDD.
-Marks: unmarked, Leo said it · *(guessed)*, he did not give it · *(provisional)*, he said "you pick".
+Marks: unmarked, the owner said it · *(guessed)*, they did not give it · *(provisional)*, they said "you pick".
 
 ## In your words
-<Everything Leo wrote about the game, word for word. Added to, never rewritten.>
+<Everything the owner wrote about the game, word for word. Added to, never rewritten.>
 
 **Pitch:** <the game in one excited sentence>
 **Genre:** <one line>
 **Controls:** <how you play, touch first>
-**Look:** <how it looks and sounds, in his words>
+**Look:** <how it looks and sounds, in their words>
 **Question:** <what a first playable must answer>
 **Hook:** <what makes it this game and not its genre>
 **Session:** <how long one puzzle, round or run takes>
@@ -32,13 +32,13 @@ Marks: unmarked, Leo said it · *(guessed)*, he did not give it · *(provisional
 - [ ]
 
 ## Keep
-<Empty until Leo has played something. What he loves, in his words.>
+<Empty until the owner has played something. What they love, in their words.>
 
 ## Avoid
-<Every removal in his words, and anything he turned down.>
+<Every removal in their words, and anything they turned down.>
 
 ## Out of scope
-<What he is deliberately not building, including features cut from the list above.>
+<What they are deliberately not building, including features cut from the list above.>
 
 ## Build order
 1. <The riskiest or least proven part first.>

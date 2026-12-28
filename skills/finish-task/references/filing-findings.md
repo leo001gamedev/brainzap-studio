@@ -1,13 +1,13 @@
 # File findings into Bug burndown
 
-Findings left in chat get lost. Each one that isn't fixed now becomes its own issue. This applies to findings from `finish-task`'s review step and on its own: after any code review or playtest, or when Leo reports a small bug outside the current milestone.
+Findings left in chat get lost. Each one that isn't fixed now becomes its own issue. This applies to findings from `finish-task`'s review step and on its own: after any code review or playtest, or when the owner reports a small bug outside the current milestone.
 
 ## 1. Decide what gets filed
 
 - **Fix now, don't file:** anything inside the current task's scope, or a one-line fix that belongs in the same commit.
-- **File:** real problems outside the task, small bugs Leo or a playtest found, tech debt you had to walk around.
-- **Drop:** style nits the linter doesn't care about, and findings you couldn't confirm. Verify a finding against the code before filing; say "suspected" in the title only if Leo wants unconfirmed ones kept.
-- **Not burndown:** anything big enough to need a spec (several tasks, a design choice, an ADR). Tell Leo it's a milestone candidate (`start-milestone`).
+- **File:** real problems outside the task, small bugs the owner or a playtest found, tech debt you had to walk around.
+- **Drop:** style nits the linter doesn't care about, and findings you couldn't confirm. Verify a finding against the code before filing; say "suspected" in the title only if the owner wants unconfirmed ones kept.
+- **Not burndown:** anything big enough to need a spec (several tasks, a design choice, an ADR). Tell the owner it's a milestone candidate (`start-milestone`).
 
 ## 2. Find or create the milestone
 
@@ -30,7 +30,7 @@ Before filing, search open issues for a duplicate (`gh issue list --milestone "B
 - **Body:**
 
 ```markdown
-Found by <Leo in playtest / code review of Mn.x / …> (YYYY-MM-DD).
+Found by <owner in playtest / code review of Mn.x / …> (YYYY-MM-DD).
 
 **What happens:** <steps or code path, and what goes wrong; device and browser if it matters>.
 

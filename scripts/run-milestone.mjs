@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Run a milestone's open tasks one by one, each in a fresh agent session.
-// Usage: node run.mjs <spec issue number> [claude|codex] [--one]
+// Usage: node run-milestone.mjs <spec issue number> [claude|codex] [--one]
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
@@ -9,7 +9,7 @@ const AGENTS = {
     claude: (options) => spawnSync('claude -p --permission-mode auto --permission-prompts none', { ...options, shell: true }),
     codex: (options) => spawnSync('codex exec --approve-for-me -', { ...options, shell: true }),
 };
-const SKILL = join(import.meta.dirname, '..', 'SKILL.md');
+const SKILL = join(import.meta.dirname, '..', 'skills', 'run-milestone', 'SKILL.md');
 
 function stop(reason) {
     console.error(`STOPPED: ${reason}`);
@@ -37,7 +37,7 @@ function readTasks(issue) {
 const args = process.argv.slice(2);
 const one = args.includes('--one');
 const [issue, agent = 'claude'] = args.filter((a) => a !== '--one');
-if (!/^\d+$/.test(issue ?? '') || !Object.hasOwn(AGENTS, agent)) stop('usage: run.mjs <spec issue number> [claude|codex] [--one]');
+if (!/^\d+$/.test(issue ?? '') || !Object.hasOwn(AGENTS, agent)) stop('usage: run-milestone.mjs <spec issue number> [claude|codex] [--one]');
 
 const branch = git('branch', '--show-current');
 if (!branch.startsWith(`${issue}-m`)) stop(`on "${branch}", not the milestone branch for issue #${issue}`);
@@ -57,8 +57,8 @@ for (;;) {
     const before = git('rev-parse', 'HEAD');
     const last = open.length === 1 ? ' It is the last task, so finish by opening the pull request.' : '';
     console.log(`\n=== ${task.id} with ${agent}`);
-    const input = `Do task ${task.id} of issue #${issue} in this repo, and no other task.${last} First read ${SKILL} and follow its "One task" and "Stop and ask Leo" sections. The other studio skills are in the folders beside it.`;
-    // shortcut: no time limit, so a hung agent waits for Leo; add one if that ever happens.
+    const input = `Do task ${task.id} of issue #${issue} in this repo, and no other task.${last} First read ${SKILL} and follow its "One task" and "Stop and ask the owner" sections. The other studio skills are in the folders beside it.`;
+    // shortcut: no time limit, so a hung agent waits for the owner; add one if that ever happens.
     const run = AGENTS[agent]({ input, stdio: ['pipe', 'inherit', 'inherit'] });
 
     // Check the result instead of trusting the agent's own report.

@@ -2,7 +2,7 @@
 
 The usual order of a BrainZap game's first milestones, from Vine Trail's M0 to M5. The riskiest work is proven first, and the game is playable by the end of the third stage.
 
-Each stage becomes a milestone through `start-milestone` when it starts, not before. Its "Done when" is written for the game at that point, something a player or Leo can check; the lines below are the pattern to follow.
+Each stage becomes a milestone through `start-milestone` when it starts, not before. Its "Done when" is written for the game at that point, something a player or the owner can check; the lines below are the pattern to follow.
 
 | Stage | Proves | Done when (pattern) |
 | --- | --- | --- |

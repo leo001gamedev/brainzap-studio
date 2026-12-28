@@ -2,10 +2,10 @@
 
 Status: Accepted
 Date: 2026-10-20
-Origin: vine-trail ADR-0024, ADR-0032, ADR-0039, ADR-0040; Leo, 2026-10-20
+Origin: vine-trail ADR-0024, ADR-0032, ADR-0039, ADR-0040; Owner, 2026-10-20
 
 ## Context
-Leo wants BrainZap games to earn from ads without driving players off. Vine Trail's pillar, "calm time that leaves you a little sharper", led it to very gentle pacing (one interstitial per 10 minutes of active play), no time pressure and forgiving streaks. Leo decided (2026-10-20) that this full calm package is not the studio default: 10 minutes is too sparse for most games. The default is a moderate pacing every game starts from, plus the comfort rules that cost nothing; the calm package is an option a game takes in its own ADR, as Vine Trail did.
+The owner wants BrainZap games to earn from ads without driving players off. Vine Trail's pillar, "calm time that leaves you a little sharper", led it to very gentle pacing (one interstitial per 10 minutes of active play), no time pressure and forgiving streaks. The owner decided (2026-10-20) that this full calm package is not the studio default: 10 minutes is too sparse for most games. The default is a moderate pacing every game starts from, plus the comfort rules that cost nothing; the calm package is an option a game takes in its own ADR, as Vine Trail did.
 
 ## Decision
 **Defaults for every game**
@@ -22,7 +22,7 @@ Leo wants BrainZap games to earn from ads without driving players off. Vine Trai
 - A day and a night theme with **Auto** following the device's dark mode (`prefers-color-scheme`); one pure rule picks the theme, themes are value sets, and the page background and `theme-color` follow it.
 
 ## Alternatives considered
-- The calm package as the default (the earlier draft): too few impressions for most games; Leo set 2–3 minutes instead.
+- The calm package as the default (the earlier draft): too few impressions for most games; the owner set 2–3 minutes instead.
 - Hyper-casual pacing (an interstitial every round, or under 2 minutes): more impressions per hour, shorter sessions and worse retention; portals also cap frequency.
 - Rewarded-only monetisation: calmest of all; a game can still choose it in config.
 

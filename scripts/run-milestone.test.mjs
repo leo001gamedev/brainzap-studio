@@ -7,7 +7,7 @@ import { delimiter, join } from 'node:path';
 import { after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
 
-const RUNNER = join(import.meta.dirname, '..', 'skills', 'run-milestone', 'scripts', 'run.mjs');
+const RUNNER = join(import.meta.dirname, 'run-milestone.mjs');
 
 const STUB = `
 import { execSync } from 'node:child_process';

@@ -1,5 +1,5 @@
 ---
-name: leo-architecture-standards
+name: brainzap-architecture-standards
 description: Personal engineering standards that apply to every project regardless of language, engine or platform. These cover coding discipline (think before coding, simplicity first, surgical changes, goal-driven verification), SOLID checks before refactors, splitting up god classes, narrow dependencies, intent-based APIs, lifecycle symmetry, hot-path performance, incremental migrations, guarding optional dependencies, async and init ordering, secure persistence, workflow (plans in the repo, no auto-commit), and surfacing transferable lessons from real judgment calls. Use when writing, reviewing or refactoring code, extracting classes or subsystems, designing module boundaries, or planning a migration in any codebase. Project CLAUDE.md rules override these.
 ---
 
