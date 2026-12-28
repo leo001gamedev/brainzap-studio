@@ -45,7 +45,7 @@ What we will do, in one or two sentences, then the specifics as bullets: names, 
 What gets easier, what gets harder, what to revisit later. Data changes: how old saves or files migrate.
 ```
 
-- Status is always `Proposed` when Claude writes it; the owner marks it Accepted.
+- Status is always `Proposed` when an agent writes it; the owner marks it Accepted.
 
 ## 4. Superseding
 

@@ -35,7 +35,7 @@ The owner starts and approves the plan, and merges the pull request. Agents do e
 - Name the skill to load in the instructions. Codex may list skills by name only, without their descriptions.
 
 ## Decisions and docs
-- **ADRs** in `docs/adr/`, numbered `NNNN-short-title.md`, from the repo's `0000-template.md` (Context, Decision, Alternatives considered, Consequences). Any change to architecture, data formats or a GDD decision needs one in the same commit. Claude writes them as Proposed; the owner marks them Accepted. Never edit an accepted ADR: write a new one and mark the old "Superseded by ADR-NNNN". How, and when a studio ADR already covers it: `brainzap-playbook`'s references/writing-adrs.md.
+- **ADRs** in `docs/adr/`, numbered `NNNN-short-title.md`, from the repo's `0000-template.md` (Context, Decision, Alternatives considered, Consequences). Any change to architecture, data formats or a GDD decision needs one in the same commit. Agents write them as Proposed; the owner marks them Accepted. Never edit an accepted ADR: write a new one and mark the old "Superseded by ADR-NNNN". How, and when a studio ADR already covers it: `brainzap-playbook`'s references/writing-adrs.md.
 - **Ambiguity:** choose the simplest reading, log it under Assumptions in `NOTES.md` (newest first), and continue. Don't stall. `NOTES.md` holds assumptions and deferred items only; decisions go in ADRs.
 - After finishing a milestone, tick its checkboxes in the GDD and list anything deferred.
 

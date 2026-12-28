@@ -17,7 +17,8 @@ Claude cloud sessions don't load plugins, which is why the skills are also publi
 ## Setting up a Windows PC
 
 1. Clone this repo and run `powershell -ExecutionPolicy Bypass -File link.ps1`. It is safe to run again, and only needs it when a skill is added, renamed or removed.
-2. For Claude Code, install the plugin once (see Plugin marketplace).
+2. For Claude Code, install the plugin once (see Plugin marketplace). If the claude.ai account skills ever appear on the PC too, turn the plugin off so Claude doesn't list each skill twice.
+3. The workflow also uses Matt Pocock's skills, such as `code-review` and `tdd`. Install his `mattpocock` plugin in each tool that supports it.
 
 The links point at this clone, so Codex and Antigravity use whatever branch it has checked out. Keep it on `master` when you aren't changing the studio.
 

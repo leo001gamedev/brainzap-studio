@@ -62,6 +62,36 @@ test("keeps the rest of Antigravity's skill list", options, () => {
     assert.deepEqual(JSON.parse(read(home, '.gemini/config/skills.json')), { entries: [...mine.entries, { path: SKILLS_PATH }], exclude: ['old'] });
 });
 
+test('does not change the bytes of existing text', options, () => {
+    const mine = Buffer.from('Mine: caf\xe9\r\nsecond\r\n', 'latin1'); // ANSI, as PowerShell 5.1 can write it
+    const home = newHome({ '.codex/AGENTS.md': mine });
+    link(home);
+    assert.deepEqual(readFileSync(join(home, '.codex/AGENTS.md')).subarray(0, mine.length), mine);
+});
+
+test('works with an empty Antigravity skill list', options, () => {
+    const home = newHome({ '.gemini/config/skills.json': '' });
+    link(home);
+    assert.deepEqual(JSON.parse(read(home, '.gemini/config/skills.json')).entries, [{ path: SKILLS_PATH }]);
+});
+
+test('repairs everything after the clone has moved', options, () => {
+    const old = 'C:/gone/brainzap-studio';
+    const rules = `Before starting any work, read \`${old}/skills/brainzap-rules/SKILL.md\` and follow it. These are the studio rules for every project.\n`;
+    const home = newHome({
+        '.claude/CLAUDE.md': `@${old}/CLAUDE.md\nMine\n`,
+        '.codex/AGENTS.md': rules,
+        '.gemini/AGENTS.md': rules,
+        '.gemini/config/skills.json': JSON.stringify({ entries: [{ path: `${old}/skills` }] }),
+        '.agents/skills/keep/SKILL.md': 'x',
+    });
+    symlinkSync('C:\\gone\\brainzap-studio\\skills\\finish-task', join(home, '.agents/skills/finish-task'), 'junction');
+    link(home);
+    for (const f of ['.claude/CLAUDE.md', '.codex/AGENTS.md', '.gemini/AGENTS.md', '.gemini/config/skills.json']) assert.ok(!read(home, f).includes(old), f);
+    assert.match(read(home, '.claude/CLAUDE.md'), /^Mine$/m);
+    assert.equal(realpathSync.native(join(home, '.agents/skills/finish-task')), join(REPO, 'skills', 'finish-task'));
+});
+
 test('skips a tool that is not installed', options, () => {
     const home = newHome();
     rmSync(join(home, '.gemini'), { recursive: true });
